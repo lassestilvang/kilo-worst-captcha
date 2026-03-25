@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +9,8 @@
 
   <!-- Page Title -->
   <title>Can You Beat the Internet's Worst CAPTCHAs?</title>
-  <meta name="description" content="5 Difficulty Tiers. 8 Terrible CAPTCHAs. 3 Lives. Can You Survive? Only 0.3% of humans reach Level 5.">
+  <meta name="description"
+    content="5 Difficulty Tiers. 8 Terrible CAPTCHAs. 3 Lives. Can You Survive? Only 0.3% of humans reach Level 5.">
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website">
@@ -59,7 +61,8 @@
   ========================================================================== -->
   <header class="global-hud" id="global-hud" aria-label="Game controls">
     <div class="hud-left">
-      <button class="hud-btn" id="sound-toggle" data-action="toggle-sound" title="Toggle Sound" aria-label="Toggle sound effects">
+      <button class="hud-btn" id="sound-toggle" data-action="toggle-sound" title="Toggle Sound"
+        aria-label="Toggle sound effects">
         <span class="icon-sound-on" aria-hidden="true">&#9834;</span>
         <span class="icon-sound-off" aria-hidden="true" style="display:none;">&#9747;</span>
       </button>
@@ -68,7 +71,8 @@
       <span class="hud-title" aria-hidden="true">WORST CAPTCHA</span>
     </div>
     <div class="hud-right">
-      <button class="hud-btn" id="leaderboard-btn" data-action="show-leaderboard" title="Leaderboard" aria-label="View leaderboard">
+      <button class="hud-btn" id="leaderboard-btn" data-action="show-leaderboard" title="Leaderboard"
+        aria-label="View leaderboard">
         <span aria-hidden="true">&#9733;</span>
       </button>
     </div>
@@ -88,7 +92,8 @@
         <span class="hero-line hero-line-2">THE INTERNET'S</span>
         <span class="hero-line hero-line-3">WORST CAPTCHAS?</span>
       </h1>
-      <p class="hero-subtitle typewriter" data-text="5 Difficulty Tiers. 8 Terrible CAPTCHAs. 3 Lives. Can You Survive?">
+      <p class="hero-subtitle typewriter"
+        data-text="5 Difficulty Tiers. 8 Terrible CAPTCHAs. 3 Lives. Can You Survive?">
         5 Difficulty Tiers. 8 Terrible CAPTCHAs. 3 Lives. Can You Survive?
       </p>
     </div>
@@ -97,7 +102,8 @@
     <div class="landing-stats" aria-label="Game statistics">
       <div class="stat-item stat-failures">
         <span class="stat-label">Humans have failed</span>
-        <span class="stat-value counter" id="stat-humans-failed" data-target="2847391" data-start="2847000">2,847,391</span>
+        <span class="stat-value counter" id="stat-humans-failed" data-target="2847391"
+          data-start="2847000">2,847,391</span>
       </div>
       <div class="stat-divider" aria-hidden="true">|</div>
       <div class="stat-item stat-success">
@@ -171,46 +177,55 @@
     <div class="landing-previews" aria-label="CAPTCHA types you'll encounter">
       <h2 class="section-heading">// KNOW YOUR ENEMY</h2>
       <div class="preview-grid">
+
         <article class="preview-card" data-captcha-type="text-scramble">
           <div class="preview-icon" aria-hidden="true">A7xQ</div>
           <h3 class="preview-name">Text Scramble</h3>
           <p class="preview-desc">Read the mangled text. If you can.</p>
         </article>
+
         <article class="preview-card" data-captcha-type="slider-puzzle">
           <div class="preview-icon" aria-hidden="true">&#9776;</div>
           <h3 class="preview-name">Slider Puzzle</h3>
           <p class="preview-desc">Drag to the exact spot. No, closer. CLOSER.</p>
         </article>
+
         <article class="preview-card" data-captcha-type="click-target">
           <div class="preview-icon" aria-hidden="true">&#9679;</div>
           <h3 class="preview-name">Click Target</h3>
           <p class="preview-desc">Click the tiny moving dot. It moves faster than you.</p>
         </article>
+
         <article class="preview-card" data-captcha-type="math-trap">
           <div class="preview-icon" aria-hidden="true">42+?</div>
           <h3 class="preview-name">Math Trap</h3>
           <p class="preview-desc">Solve the equation. The notation makes no sense.</p>
         </article>
+
         <article class="preview-card" data-captcha-type="memory-grid">
           <div class="preview-icon" aria-hidden="true">&#9632;&#9632;</div>
           <h3 class="preview-name">Memory Grid</h3>
           <p class="preview-desc">Remember the pattern. Then the pattern changes.</p>
         </article>
+
         <article class="preview-card" data-captcha-type="audio-nightmare">
           <div class="preview-icon" aria-hidden="true">&#9835;</div>
           <h3 class="preview-name">Audio Nightmare</h3>
           <p class="preview-desc">Listen through 4 layers of static. Good luck.</p>
         </article>
+
         <article class="preview-card" data-captcha-type="inverted-logic">
           <div class="preview-icon" aria-hidden="true">&#10007;</div>
           <h3 class="preview-name">Inverted Logic</h3>
           <p class="preview-desc">Select all images that are NOT the thing. Wait, what?</p>
         </article>
+
         <article class="preview-card" data-captcha-type="existential-dread">
           <div class="preview-icon" aria-hidden="true">???</div>
           <h3 class="preview-name">Existential Dread</h3>
           <p class="preview-desc">Prove you're human. By questioning your humanity.</p>
         </article>
+
       </div>
     </div>
 
@@ -254,7 +269,8 @@
     <!-- Tier Progress Bar -->
     <div class="game-progress" aria-label="Tier progress">
       <div class="progress-track">
-        <div class="progress-fill" id="progress-fill" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%"></div>
+        <div class="progress-fill" id="progress-fill" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+          aria-valuemax="100" style="width:0%"></div>
       </div>
       <span class="progress-label" id="progress-label">CAPTCHA 1 / 8</span>
     </div>
@@ -273,12 +289,14 @@
 
     <!-- Game Action Buttons -->
     <div class="game-actions" aria-label="Game actions">
-      <button class="btn-action btn-hint" id="hint-btn" data-action="use-hint" title="Get a hint (-50 points)" aria-label="Use hint, costs 50 points">
+      <button class="btn-action btn-hint" id="hint-btn" data-action="use-hint" title="Get a hint (-50 points)"
+        aria-label="Use hint, costs 50 points">
         <span class="btn-icon" aria-hidden="true">&#128161;</span>
         <span class="btn-label">HINT</span>
         <span class="btn-cost">-50 pts</span>
       </button>
-      <button class="btn-action btn-skip" id="skip-btn" data-action="skip-captcha" title="Skip this CAPTCHA (-1 life)" aria-label="Skip CAPTCHA, costs 1 life">
+      <button class="btn-action btn-skip" id="skip-btn" data-action="skip-captcha" title="Skip this CAPTCHA (-1 life)"
+        aria-label="Skip CAPTCHA, costs 1 life">
         <span class="btn-icon" aria-hidden="true">&#9193;</span>
         <span class="btn-label">SKIP</span>
         <span class="btn-cost">-1 &#9829;</span>
@@ -289,7 +307,8 @@
     <div class="rage-meter" aria-label="Rage meter">
       <span class="rage-label">RAGE</span>
       <div class="rage-track">
-        <div class="rage-fill" id="rage-meter" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%"></div>
+        <div class="rage-fill" id="rage-meter" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+          aria-valuemax="100" style="width:0%"></div>
       </div>
       <span class="rage-status" id="rage-status">Calm</span>
     </div>
@@ -403,13 +422,15 @@
         </div>
       </div>
       <div class="share-buttons">
-        <button class="btn-share btn-share-twitter" id="btn-share-twitter" data-action="share-twitter" aria-label="Share on Twitter/X">
+        <button class="btn-share btn-share-twitter" id="btn-share-twitter" data-action="share-twitter"
+          aria-label="Share on Twitter/X">
           <span aria-hidden="true">Share on X</span>
         </button>
         <button class="btn-share btn-share-copy" id="share-btn" data-action="share-copy" aria-label="Copy share link">
           <span aria-hidden="true">Copy Link</span>
         </button>
-        <button class="btn-share btn-share-download" id="btn-share-download" data-action="share-download" aria-label="Download share card image">
+        <button class="btn-share btn-share-download" id="btn-share-download" data-action="share-download"
+          aria-label="Download share card image">
           <span aria-hidden="true">Download Card</span>
         </button>
       </div>
@@ -417,7 +438,8 @@
 
     <!-- Challenge a Friend -->
     <div class="gameover-challenge">
-      <button class="btn-challenge" id="btn-challenge-friend" data-action="challenge-friend" aria-label="Challenge a friend">
+      <button class="btn-challenge" id="btn-challenge-friend" data-action="challenge-friend"
+        aria-label="Challenge a friend">
         <span class="btn-icon" aria-hidden="true">&#9889;</span>
         CHALLENGE A FRIEND
       </button>
@@ -553,9 +575,16 @@
     </div>
   </div>
 
+  <footer class="site-footer">
+    <p>Crafted by <a href="https://lassestilvang.com/" target="_blank">Lasse Stilvang</a> using <a
+        href="https://mimo.xiaomi.com/mimo-v2-pro" target="_blank">MiMo-V2-Pro</a> in <a href="https://kilo.ai/"
+        target="_blank">Kilo Code</a></p>
+  </footer>
+
   <!-- External Game Logic -->
   <script src="captchas.js"></script>
   <script src="game.js"></script>
 
 </body>
+
 </html>
