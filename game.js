@@ -257,15 +257,8 @@ function playSound(type) {
  * @param {'landing'|'game'|'gameover'|'leaderboard'} screenName
  */
 function showScreen(screenName) {
-  const screens = ['landing', 'game', 'gameover', 'leaderboard'];
-  screens.forEach((s) => {
-    const el = $(`screen-${s}`);
-    if (!el) return;
-    if (s === screenName) {
-      el.classList.add('active');
-    } else {
-      el.classList.remove('active');
-    }
+  document.querySelectorAll('.screen').forEach((el) => {
+    el.classList.toggle('active', el.id === 'screen-' + screenName);
   });
   gameState.screen = screenName;
 }
