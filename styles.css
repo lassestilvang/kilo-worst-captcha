@@ -1822,6 +1822,15 @@ a:hover {
 }
 
 @media (max-width: 480px) {
+  .preview-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .preview-card {
+    padding: 10px 8px;
+  }
+
   .btn-start {
     font-size: 1.3rem;
     padding: 12px 32px;
