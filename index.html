@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Page Title -->
+  <title>Can You Beat the Internet's Worst CAPTCHAs?</title>
+  <meta name="description" content="5 Difficulty Tiers. 8 Terrible CAPTCHAs. 3 Lives. Can You Survive? Only 0.3% of humans reach Level 5.">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://worst-captcha.game/">
+  <meta property="og:title" content="Can you beat the internet's worst CAPTCHAs? Only 0.3% reach Level 5">
+  <meta property="og:description" content="5 Difficulty Tiers. 8 Terrible CAPTCHAs. 3 Lives. Can You Survive?">
+  <meta property="og:image" content="https://worst-captcha.game/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://worst-captcha.game/">
+  <meta name="twitter:title" content="Can you beat the internet's worst CAPTCHAs? Only 0.3% reach Level 5">
+  <meta name="twitter:description" content="5 Difficulty Tiers. 8 Terrible CAPTCHAs. 3 Lives. Can You Survive?">
+  <meta name="twitter:image" content="https://worst-captcha.game/og-image.png">
+
+  <!-- Additional Meta -->
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://worst-captcha.game/">
+
+  <!-- Google Fonts: VT323 (terminal text) + Share Tech Mono (UI elements) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet">
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-game-state="idle" data-sound-enabled="true" data-theme="matrix">
+
+  <!-- =========================================================================
+    CRT OVERLAY EFFECTS
+    Always-visible layer that simulates CRT scanlines, flicker, and vignette.
+    Controlled via CSS; no JS needed for visual effect.
+  ========================================================================== -->
+  <div class="crt-overlay" aria-hidden="true">
+    <div class="crt-scanlines"></div>
+    <div class="crt-flicker"></div>
+    <div class="crt-vignette"></div>
+  </div>
+
+  <!-- =========================================================================
+    GLOBAL HUD / TOP BAR
+    Persistent across game screens. Shows score, lives, and controls.
+  ========================================================================== -->
+  <header class="global-hud" id="global-hud" aria-label="Game controls">
+    <div class="hud-left">
+      <button class="hud-btn" id="sound-toggle" data-action="toggle-sound" title="Toggle Sound" aria-label="Toggle sound effects">
+        <span class="icon-sound-on" aria-hidden="true">&#9834;</span>
+        <span class="icon-sound-off" aria-hidden="true" style="display:none;">&#9747;</span>
+      </button>
+    </div>
+    <div class="hud-center">
+      <span class="hud-title" aria-hidden="true">WORST CAPTCHA</span>
+    </div>
+    <div class="hud-right">
+      <button class="hud-btn" id="leaderboard-btn" data-action="show-leaderboard" title="Leaderboard" aria-label="View leaderboard">
+        <span aria-hidden="true">&#9733;</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+    SCREEN 1: LANDING / HERO
+    The initial page the user sees. Contains title, stats, CAPTCHA previews,
+    tier explanation, and the primary CTA.
+  ========================================================================== -->
+  <section class="screen screen-landing active" id="screen-landing" data-screen="landing">
+
+    <!-- Hero Title Block -->
+    <div class="landing-hero">
+      <h1 class="hero-title glitch-text" data-text="CAN YOU BEAT THE INTERNET'S WORST CAPTCHAs?">
+        <span class="hero-line hero-line-1">CAN YOU BEAT</span>
+        <span class="hero-line hero-line-2">THE INTERNET'S</span>
+        <span class="hero-line hero-line-3">WORST CAPTCHAS?</span>
+      </h1>
+      <p class="hero-subtitle typewriter" data-text="5 Difficulty Tiers. 8 Terrible CAPTCHAs. 3 Lives. Can You Survive?">
+        5 Difficulty Tiers. 8 Terrible CAPTCHAs. 3 Lives. Can You Survive?
+      </p>
+    </div>
+
+    <!-- Fake Live Stats Counter -->
+    <div class="landing-stats" aria-label="Game statistics">
+      <div class="stat-item stat-failures">
+        <span class="stat-label">Humans have failed</span>
+        <span class="stat-value counter" id="stat-humans-failed" data-target="2847391" data-start="2847000">2,847,391</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true">|</div>
+      <div class="stat-item stat-success">
+        <span class="stat-label">Reached Level 5</span>
+        <span class="stat-value counter" id="stat-level5-reached" data-target="8542">8,542</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true">|</div>
+      <div class="stat-item stat-rage">
+        <span class="stat-label">Rage quits today</span>
+        <span class="stat-value counter" id="stat-rage-quits" data-target="14207">14,207</span>
+      </div>
+    </div>
+
+    <!-- Social Proof -->
+    <div class="landing-social-proof">
+      <p class="social-proof-text blink-slow">
+        <span aria-hidden="true">&#9888;</span> Only <strong>0.3%</strong> of humans reach Level 5. Are you one of them?
+      </p>
+    </div>
+
+    <!-- Primary CTA -->
+    <div class="landing-cta">
+      <button class="btn-start" id="start-btn" data-action="start-game" aria-label="Start the CAPTCHA game">
+        <span class="btn-start-text">&#9654; START GAME</span>
+        <span class="btn-start-sub">Press ENTER or click</span>
+      </button>
+      <button class="btn-daily" id="daily-btn" data-action="daily-challenge" aria-label="Start daily challenge">
+        <span class="btn-start-text">&#128197; DAILY CHALLENGE</span>
+      </button>
+    </div>
+
+    <!-- High Score Display -->
+    <div class="landing-high-score">
+      <span class="high-score-label">HIGH SCORE:</span>
+      <span class="high-score-value" id="high-score-landing">0</span>
+    </div>
+
+    <!-- How It Works / Tier Explanation -->
+    <div class="landing-tiers" aria-label="Difficulty tiers explained">
+      <h2 class="section-heading">// HOW IT WORKS</h2>
+      <ol class="tier-list">
+        <li class="tier-item" data-tier="1">
+          <span class="tier-number">T1</span>
+          <span class="tier-name">Barely Annoying</span>
+          <span class="tier-desc">Standard text CAPTCHAs. A warm-up.</span>
+        </li>
+        <li class="tier-item" data-tier="2">
+          <span class="tier-number">T2</span>
+          <span class="tier-name">Mildly Infuriating</span>
+          <span class="tier-desc">Distorted text, tiny click targets. Getting spicy.</span>
+        </li>
+        <li class="tier-item" data-tier="3">
+          <span class="tier-number">T3</span>
+          <span class="tier-name">Actively Hostile</span>
+          <span class="tier-desc">Sliders, drag puzzles, timed chaos. It fights back.</span>
+        </li>
+        <li class="tier-item" data-tier="4">
+          <span class="tier-number">T4</span>
+          <span class="tier-name">Pure Evil</span>
+          <span class="tier-desc">Inverted logic, sound-only cues, deliberate trickery.</span>
+        </li>
+        <li class="tier-item tier-item--impossible" data-tier="5">
+          <span class="tier-number">T5</span>
+          <span class="tier-name">Literally Impossible</span>
+          <span class="tier-desc">Designed to break you. Most don't even understand the rules.</span>
+        </li>
+      </ol>
+    </div>
+
+    <!-- CAPTCHA Type Preview Cards -->
+    <div class="landing-previews" aria-label="CAPTCHA types you'll encounter">
+      <h2 class="section-heading">// KNOW YOUR ENEMY</h2>
+      <div class="preview-grid">
+
+        <article class="preview-card" data-captcha-type="text-scramble">
+          <div class="preview-icon" aria-hidden="true">A7xQ</div>
+          <h3 class="preview-name">Text Scramble</h3>
+          <p class="preview-desc">Read the mangled text. If you can.</p>
+        </article>
+
+        <article class="preview-card" data-captcha-type="slider-puzzle">
+          <div class="preview-icon" aria-hidden="true">&#9776;</div>
+          <h3 class="preview-name">Slider Puzzle</h3>
+          <p class="preview-desc">Drag to the exact spot. No, closer. CLOSER.</p>
+        </article>
+
+        <article class="preview-card" data-captcha-type="click-target">
+          <div class="preview-icon" aria-hidden="true">&#9679;</div>
+          <h3 class="preview-name">Click Target</h3>
+          <p class="preview-desc">Click the tiny moving dot. It moves faster than you.</p>
+        </article>
+
+        <article class="preview-card" data-captcha-type="math-trap">
+          <div class="preview-icon" aria-hidden="true">42+?</div>
+          <h3 class="preview-name">Math Trap</h3>
+          <p class="preview-desc">Solve the equation. The notation makes no sense.</p>
+        </article>
+
+        <article class="preview-card" data-captcha-type="memory-grid">
+          <div class="preview-icon" aria-hidden="true">&#9632;&#9632;</div>
+          <h3 class="preview-name">Memory Grid</h3>
+          <p class="preview-desc">Remember the pattern. Then the pattern changes.</p>
+        </article>
+
+        <article class="preview-card" data-captcha-type="audio-nightmare">
+          <div class="preview-icon" aria-hidden="true">&#9835;</div>
+          <h3 class="preview-name">Audio Nightmare</h3>
+          <p class="preview-desc">Listen through 4 layers of static. Good luck.</p>
+        </article>
+
+        <article class="preview-card" data-captcha-type="inverted-logic">
+          <div class="preview-icon" aria-hidden="true">&#10007;</div>
+          <h3 class="preview-name">Inverted Logic</h3>
+          <p class="preview-desc">Select all images that are NOT the thing. Wait, what?</p>
+        </article>
+
+        <article class="preview-card" data-captcha-type="existential-dread">
+          <div class="preview-icon" aria-hidden="true">???</div>
+          <h3 class="preview-name">Existential Dread</h3>
+          <p class="preview-desc">Prove you're human. By questioning your humanity.</p>
+        </article>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =========================================================================
+    SCREEN 2: GAME
+    The main gameplay area. Contains the HUD, CAPTCHA area, progress, and
+    rage meter. Dynamically populated by game.js.
+  ========================================================================== -->
+  <section class="screen screen-game" id="screen-game" data-screen="game" style="display:none;">
+
+    <!-- Game HUD Bar -->
+    <div class="game-hud" aria-label="Game status">
+      <div class="hud-block hud-score">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value" id="score" data-field="score">0</span>
+      </div>
+      <div class="hud-block hud-lives">
+        <span class="hud-label">LIVES</span>
+        <span class="hud-value hud-lives-hearts" id="lives" data-field="lives" aria-label="3 lives remaining">
+          <span class="heart" data-life="1" aria-hidden="true">&#9829;</span>
+          <span class="heart" data-life="2" aria-hidden="true">&#9829;</span>
+          <span class="heart" data-life="3" aria-hidden="true">&#9829;</span>
+        </span>
+      </div>
+      <div class="hud-block hud-streak">
+        <span class="hud-label">STREAK</span>
+        <span class="hud-value" id="streak" data-field="streak">0</span>
+      </div>
+      <div class="hud-block hud-tier">
+        <span class="hud-label">TIER</span>
+        <span class="hud-value tier-badge" id="tier-badge" data-field="tier">Tier 1: Barely Annoying</span>
+      </div>
+      <div class="hud-block hud-timer">
+        <span class="hud-label">TIME</span>
+        <span class="hud-value" id="timer" data-field="timer">00:00</span>
+      </div>
+    </div>
+
+    <!-- Tier Progress Bar -->
+    <div class="game-progress" aria-label="Tier progress">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%"></div>
+      </div>
+      <span class="progress-label" id="progress-label">CAPTCHA 1 / 8</span>
+    </div>
+
+    <!-- Main CAPTCHA Area — populated dynamically by game.js -->
+    <div class="captcha-area" id="captcha-area" data-captcha-type="" aria-live="polite" aria-label="CAPTCHA challenge">
+      <!--
+        game.js will inject CAPTCHA markup here.
+        Each CAPTCHA module should render inside this container.
+        data-captcha-type is updated to reflect the active challenge.
+      -->
+      <div class="captcha-placeholder">
+        <p class="placeholder-text">&#9888; CAPTCHA loading...</p>
+      </div>
+    </div>
+
+    <!-- Game Action Buttons -->
+    <div class="game-actions" aria-label="Game actions">
+      <button class="btn-action btn-hint" id="hint-btn" data-action="use-hint" title="Get a hint (-50 points)" aria-label="Use hint, costs 50 points">
+        <span class="btn-icon" aria-hidden="true">&#128161;</span>
+        <span class="btn-label">HINT</span>
+        <span class="btn-cost">-50 pts</span>
+      </button>
+      <button class="btn-action btn-skip" id="skip-btn" data-action="skip-captcha" title="Skip this CAPTCHA (-1 life)" aria-label="Skip CAPTCHA, costs 1 life">
+        <span class="btn-icon" aria-hidden="true">&#9193;</span>
+        <span class="btn-label">SKIP</span>
+        <span class="btn-cost">-1 &#9829;</span>
+      </button>
+    </div>
+
+    <!-- Rage Meter -->
+    <div class="rage-meter" aria-label="Rage meter">
+      <span class="rage-label">RAGE</span>
+      <div class="rage-track">
+        <div class="rage-fill" id="rage-meter" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width:0%"></div>
+      </div>
+      <span class="rage-status" id="rage-status">Calm</span>
+    </div>
+
+    <!-- Brain Status -->
+    <div class="brain-status" aria-label="Brain status">
+      <span class="brain-label">Your brain is currently:</span>
+      <span class="brain-state" id="brain-status" data-field="brain-status">Fine</span>
+    </div>
+
+  </section>
+
+  <!-- =========================================================================
+    SCREEN 3: GAME OVER
+    Shown when the player loses all lives or completes all tiers.
+    Displays final stats, achievements, leaderboard, and share options.
+  ========================================================================== -->
+  <section class="screen screen-gameover" id="screen-gameover" data-screen="gameover" style="display:none;">
+
+    <!-- Game Over Title -->
+    <div class="gameover-header">
+      <h2 class="gameover-title glitch-text" data-text="GAME OVER">GAME OVER</h2>
+      <p class="gameover-subtitle" id="gameover-subtitle">
+        <!-- Dynamically set: e.g., "You were defeated at Tier 3" or "You survived... barely." -->
+      </p>
+    </div>
+
+    <!-- Final Stats -->
+    <div class="gameover-stats" aria-label="Final statistics">
+      <div class="stat-block stat-final-score">
+        <span class="stat-label">FINAL SCORE</span>
+        <span class="stat-value" id="final-score" data-field="final-score">0</span>
+      </div>
+      <div class="stat-block stat-humanity">
+        <span class="stat-label">HUMANITY SCORE</span>
+        <span class="stat-value" id="humanity-score" data-field="humanity-score">0%</span>
+        <span class="stat-note" id="humanity-note">Better than 0% of players</span>
+      </div>
+      <div class="stat-block stat-solved">
+        <span class="stat-label">CAPTCHAs SOLVED</span>
+        <span class="stat-value" id="captchas-solved" data-field="captchas-solved">0 / 8</span>
+      </div>
+      <div class="stat-block stat-brain-final">
+        <span class="stat-label">BRAIN STATUS</span>
+        <span class="stat-value" id="brain-status-final" data-field="brain-status-final">Fine</span>
+      </div>
+      <div class="stat-block stat-high-score">
+        <span class="stat-label">HIGH SCORE</span>
+        <span class="stat-value" id="high-score" data-field="high-score">0</span>
+      </div>
+    </div>
+
+    <!-- Detailed Breakdown -->
+    <div class="gameover-breakdown" aria-label="Performance breakdown">
+      <h3 class="breakdown-heading">// STATS BREAKDOWN</h3>
+      <table class="breakdown-table">
+        <tbody>
+          <tr>
+            <td class="breakdown-label">Avg Solve Time</td>
+            <td class="breakdown-value" id="stat-avg-time" data-field="avg-solve-time">0.0s</td>
+          </tr>
+          <tr>
+            <td class="breakdown-label">Best Streak</td>
+            <td class="breakdown-value" id="stat-best-streak" data-field="best-streak">0</td>
+          </tr>
+          <tr>
+            <td class="breakdown-label">Rage Clicks</td>
+            <td class="breakdown-value" id="stat-rage-clicks" data-field="rage-clicks">0</td>
+          </tr>
+          <tr>
+            <td class="breakdown-label">Hints Used</td>
+            <td class="breakdown-value" id="stat-hints-used" data-field="hints-used">0</td>
+          </tr>
+          <tr>
+            <td class="breakdown-label">CAPTCHAs Skipped</td>
+            <td class="breakdown-value" id="stat-skipped" data-field="captchas-skipped">0</td>
+          </tr>
+          <tr>
+            <td class="breakdown-label">Highest Tier Reached</td>
+            <td class="breakdown-value" id="stat-highest-tier" data-field="highest-tier">T1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Achievement Badges -->
+    <div class="gameover-achievements" aria-label="Achievements earned">
+      <h3 class="breakdown-heading">// ACHIEVEMENTS</h3>
+      <div class="achievement-grid" id="achievement-grid">
+        <!--
+          Populated by game.js with badges like:
+          <div class="achievement-badge earned" data-achievement="first-blood">
+            <span class="badge-icon">&#127942;</span>
+            <span class="badge-name">First Blood</span>
+          </div>
+        -->
+        <p class="achievements-empty" id="achievements-empty">No achievements earned. Try harder next time.</p>
+      </div>
+    </div>
+
+    <!-- Share Section -->
+    <div class="gameover-share" aria-label="Share your score">
+      <h3 class="breakdown-heading">// CHALLENGE THE INTERNET</h3>
+      <div class="share-card" id="share-card">
+        <!-- Canvas or DOM-based share card generated by game.js -->
+        <div class="share-card-preview" id="share-card-preview">
+          <p class="share-card-title">WORST CAPTCHA</p>
+          <p class="share-card-score">I scored <strong id="share-score-value">0</strong></p>
+          <p class="share-card-tier">Highest Tier: <strong id="share-tier-value">T1</strong></p>
+          <p class="share-card-cta">Can you beat me?</p>
+        </div>
+      </div>
+      <div class="share-buttons">
+        <button class="btn-share btn-share-twitter" id="btn-share-twitter" data-action="share-twitter" aria-label="Share on Twitter/X">
+          <span aria-hidden="true">Share on X</span>
+        </button>
+        <button class="btn-share btn-share-copy" id="share-btn" data-action="share-copy" aria-label="Copy share link">
+          <span aria-hidden="true">Copy Link</span>
+        </button>
+        <button class="btn-share btn-share-download" id="btn-share-download" data-action="share-download" aria-label="Download share card image">
+          <span aria-hidden="true">Download Card</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Challenge a Friend -->
+    <div class="gameover-challenge">
+      <button class="btn-challenge" id="btn-challenge-friend" data-action="challenge-friend" aria-label="Challenge a friend">
+        <span class="btn-icon" aria-hidden="true">&#9889;</span>
+        CHALLENGE A FRIEND
+      </button>
+    </div>
+
+    <!-- Leaderboard Preview (Top 10) -->
+    <div class="gameover-leaderboard" aria-label="Leaderboard preview">
+      <h3 class="breakdown-heading">// TOP 10 HUMANS</h3>
+      <table class="leaderboard-table" id="leaderboard-preview-table">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Player</th>
+            <th scope="col">Score</th>
+            <th scope="col">Tier</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-preview-body">
+          <!-- Populated by game.js with mock data -->
+        </tbody>
+      </table>
+      <button class="btn-link" id="btn-view-full-leaderboard" data-action="show-leaderboard">
+        View Full Leaderboard &#8594;
+      </button>
+    </div>
+
+    <!-- Play Again -->
+    <div class="gameover-restart">
+      <button class="btn-start btn-restart" id="play-again-btn" data-action="restart-game" aria-label="Play again">
+        <span class="btn-start-text">&#9654; PLAY AGAIN</span>
+      </button>
+    </div>
+
+  </section>
+
+  <!-- =========================================================================
+    SCREEN 4: LEADERBOARD
+    Full global leaderboard with filters and comparison stats.
+  ========================================================================== -->
+  <section class="screen screen-leaderboard" id="screen-leaderboard" data-screen="leaderboard" style="display:none;">
+
+    <div class="leaderboard-header">
+      <h2 class="section-heading">// GLOBAL LEADERBOARD</h2>
+      <button class="btn-back" id="back-btn" data-action="go-back" aria-label="Go back">
+        &#8592; BACK
+      </button>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="leaderboard-filters" aria-label="Leaderboard filters">
+      <label class="filter-label" for="filter-tier">Filter by Tier Reached:</label>
+      <select class="filter-select" id="filter-tier" data-action="filter-tier">
+        <option value="all">All Tiers</option>
+        <option value="1">Tier 1+</option>
+        <option value="2">Tier 2+</option>
+        <option value="3">Tier 3+</option>
+        <option value="4">Tier 4+</option>
+        <option value="5">Tier 5</option>
+      </select>
+    </div>
+
+    <!-- Humans vs Bots Stats -->
+    <div class="leaderboard-hvb" aria-label="Humans versus bots comparison">
+      <h3 class="breakdown-heading">// HUMANS vs BOTS</h3>
+      <div class="hvb-stats">
+        <div class="hvb-stat hvb-humans">
+          <span class="hvb-label">Humans Passed</span>
+          <span class="hvb-value" id="hvb-humans">34,891</span>
+        </div>
+        <div class="hvb-stat hvb-bots">
+          <span class="hvb-label">Bots Detected</span>
+          <span class="hvb-value" id="hvb-bots">1,204,557</span>
+        </div>
+        <div class="hvb-stat hvb-rate">
+          <span class="hvb-label">Pass Rate</span>
+          <span class="hvb-value" id="hvb-rate">2.8%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Leaderboard Table (Top 100) -->
+    <div class="leaderboard-full" aria-label="Full leaderboard">
+      <table class="leaderboard-table leaderboard-table--full">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Player</th>
+            <th scope="col">Score</th>
+            <th scope="col">Tier</th>
+            <th scope="col">Solved</th>
+            <th scope="col">Time</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <!--
+            Populated by game.js with 100 rows of mock data.
+            Current player row gets class "leaderboard-row--self".
+          -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Return to game -->
+    <div class="leaderboard-footer">
+      <button class="btn-start" id="btn-leaderboard-play" data-action="start-game" aria-label="Play now">
+        <span class="btn-start-text">&#9654; PLAY NOW</span>
+      </button>
+    </div>
+
+  </section>
+
+  <!-- =========================================================================
+    NOTIFICATION TOAST AREA
+    Used for in-game messages: achievement unlocks, streak bonuses, errors.
+  ========================================================================== -->
+  <div class="toast-container" id="toast-container" aria-live="assertive" aria-relevant="additions">
+    <!-- Toasts are injected by game.js:
+      <div class="toast toast-success" data-toast-type="achievement">
+        <span class="toast-icon">&#127942;</span>
+        <span class="toast-message">Achievement Unlocked: First Blood</span>
+      </div>
+    -->
+  </div>
+
+  <!-- =========================================================================
+    LOADING / TRANSITION OVERLAY
+    Shown between screens or during CAPTCHA generation.
+  ========================================================================== -->
+  <div class="loading-overlay" id="loading-overlay" style="display:none;" aria-hidden="true">
+    <div class="loading-spinner">
+      <span class="spinner-text">&#9608;&#9608;&#9608;</span>
+      <span class="loading-label">INITIALIZING CAPTCHA ENGINE...</span>
+    </div>
+  </div>
+
+  <!-- External Game Logic -->
+  <script src="captchas.js"></script>
+  <script src="game.js"></script>
+
+</body>
+</html>
