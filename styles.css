@@ -1758,6 +1758,18 @@ a:hover {
     min-width: 100px;
   }
 
+  .preview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tier-item {
+    flex-wrap: wrap;
+  }
+
+  .tier-name {
+    min-width: auto;
+  }
+
   .game-hud {
     gap: 2px;
   }
