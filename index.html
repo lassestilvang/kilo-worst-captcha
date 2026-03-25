@@ -134,15 +134,82 @@
       <span class="high-score-value" id="high-score-landing">0</span>
     </div>
 
-    <!-- Tier Explanation (compact) -->
+    <!-- How It Works / Tier Explanation -->
     <div class="landing-tiers" aria-label="Difficulty tiers explained">
-      <h2 class="section-heading">// DIFFICULTY TIERS</h2>
-      <div class="tier-pills">
-        <span class="tier-pill tier-pill-1">T1 Barely Annoying</span>
-        <span class="tier-pill tier-pill-2">T2 Mildly Infuriating</span>
-        <span class="tier-pill tier-pill-3">T3 Actively Hostile</span>
-        <span class="tier-pill tier-pill-4">T4 Pure Evil</span>
-        <span class="tier-pill tier-pill-5">T5 Literally Impossible</span>
+      <h2 class="section-heading">// HOW IT WORKS</h2>
+      <ol class="tier-list">
+        <li class="tier-item" data-tier="1">
+          <span class="tier-number">T1</span>
+          <span class="tier-name">Barely Annoying</span>
+          <span class="tier-desc">Standard text CAPTCHAs. A warm-up.</span>
+        </li>
+        <li class="tier-item" data-tier="2">
+          <span class="tier-number">T2</span>
+          <span class="tier-name">Mildly Infuriating</span>
+          <span class="tier-desc">Distorted text, tiny click targets. Getting spicy.</span>
+        </li>
+        <li class="tier-item" data-tier="3">
+          <span class="tier-number">T3</span>
+          <span class="tier-name">Actively Hostile</span>
+          <span class="tier-desc">Sliders, drag puzzles, timed chaos. It fights back.</span>
+        </li>
+        <li class="tier-item" data-tier="4">
+          <span class="tier-number">T4</span>
+          <span class="tier-name">Pure Evil</span>
+          <span class="tier-desc">Inverted logic, sound-only cues, deliberate trickery.</span>
+        </li>
+        <li class="tier-item tier-item--impossible" data-tier="5">
+          <span class="tier-number">T5</span>
+          <span class="tier-name">Literally Impossible</span>
+          <span class="tier-desc">Designed to break you. Most don't even understand the rules.</span>
+        </li>
+      </ol>
+    </div>
+
+    <!-- CAPTCHA Type Preview Cards -->
+    <div class="landing-previews" aria-label="CAPTCHA types you'll encounter">
+      <h2 class="section-heading">// KNOW YOUR ENEMY</h2>
+      <div class="preview-grid">
+        <article class="preview-card" data-captcha-type="text-scramble">
+          <div class="preview-icon" aria-hidden="true">A7xQ</div>
+          <h3 class="preview-name">Text Scramble</h3>
+          <p class="preview-desc">Read the mangled text. If you can.</p>
+        </article>
+        <article class="preview-card" data-captcha-type="slider-puzzle">
+          <div class="preview-icon" aria-hidden="true">&#9776;</div>
+          <h3 class="preview-name">Slider Puzzle</h3>
+          <p class="preview-desc">Drag to the exact spot. No, closer. CLOSER.</p>
+        </article>
+        <article class="preview-card" data-captcha-type="click-target">
+          <div class="preview-icon" aria-hidden="true">&#9679;</div>
+          <h3 class="preview-name">Click Target</h3>
+          <p class="preview-desc">Click the tiny moving dot. It moves faster than you.</p>
+        </article>
+        <article class="preview-card" data-captcha-type="math-trap">
+          <div class="preview-icon" aria-hidden="true">42+?</div>
+          <h3 class="preview-name">Math Trap</h3>
+          <p class="preview-desc">Solve the equation. The notation makes no sense.</p>
+        </article>
+        <article class="preview-card" data-captcha-type="memory-grid">
+          <div class="preview-icon" aria-hidden="true">&#9632;&#9632;</div>
+          <h3 class="preview-name">Memory Grid</h3>
+          <p class="preview-desc">Remember the pattern. Then the pattern changes.</p>
+        </article>
+        <article class="preview-card" data-captcha-type="audio-nightmare">
+          <div class="preview-icon" aria-hidden="true">&#9835;</div>
+          <h3 class="preview-name">Audio Nightmare</h3>
+          <p class="preview-desc">Listen through 4 layers of static. Good luck.</p>
+        </article>
+        <article class="preview-card" data-captcha-type="inverted-logic">
+          <div class="preview-icon" aria-hidden="true">&#10007;</div>
+          <h3 class="preview-name">Inverted Logic</h3>
+          <p class="preview-desc">Select all images that are NOT the thing. Wait, what?</p>
+        </article>
+        <article class="preview-card" data-captcha-type="existential-dread">
+          <div class="preview-icon" aria-hidden="true">???</div>
+          <h3 class="preview-name">Existential Dread</h3>
+          <p class="preview-desc">Prove you're human. By questioning your humanity.</p>
+        </article>
       </div>
     </div>
 
